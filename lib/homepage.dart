@@ -15,10 +15,8 @@ class Homepage extends StatefulWidget {
 
 class _HomepageState extends State<Homepage> {
   final TextEditingController controller = TextEditingController();
-  String task = "";
 
   final db = ToDoDatabase();
-  late Box _myBox;
 
   // on Change Tick method
   void onChangetick(bool? value, int index) {
@@ -30,20 +28,16 @@ class _HomepageState extends State<Homepage> {
 
   @override
   void initState() {
-    initializeHive();
+    _initializeData();
+
     super.initState();
   }
 
-  Future initializeHive() async {
-    _myBox = await Hive.openBox("mybox");
-    db.initialize(_myBox);
-
-    if (_myBox.get("TODOLIST") == null) {
-      db.createeInitialApp();
-    } else {
-      db.loadtodoList();
-      setState(() {});
-    }
+  Future<void> _initializeData() async {
+    await db.initialize(); // ✅ Wait for initialization
+    setState(() {
+      // ✅ Update state when done
+    });
   }
 
   void confirm(BuildContext context, int index) {
